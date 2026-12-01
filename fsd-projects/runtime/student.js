@@ -1,23 +1,79 @@
 function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
+  for (var i = 0; i < scenery.building.instances.length; i++) {
+    var buildingInstance = scenery.building.instances[i];
+    buildingInstance.x += buildingInstance.speedX + currentLevel.speed;
+
+    // Detect when scenery moves off the left edge and wrap to the right
+    if (buildingInstance.x + buildingInstance.width < 0) {
+      buildingInstance.x = canvas.width;
+    }
+  }
+
+  for (var i = 0; i < scenery.lamp.instances.length; i++) {
+    var lampInstance = scenery.lamp.instances[i];
+    lampInstance.x += lampInstance.speedX + currentLevel.speed;
+
+    // Detect when scenery moves off the left edge and wrap to the right
+    if (lampInstance.x + lampInstance.width < 0) {
+      lampInstance.x = canvas.width;
+    }
+  }
 }
+
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
+for (var i = 0; i < currentLevel.gameObjects.length; i++){
+  var currentObject = currentLevel.gameObjects[i];
+  create(currentObject);
+  console.log(currentObject.type, currentObject.kind);
+ }
+}
+  function create(obj) {
+  // TODO 4: Create a game object based on its type and kind
+  if (obj.type === "obstacle") {
+    makeObstacle(obj);
+  } else if (obj.type === "enemy") {
+    makeEnemy(obj);
+  } else if (obj.type === "powerup") {
+    makePowerup(obj);
+  } else if (obj.type === "goal") {
+    makeGoal(obj);
+  } else if (obj.type === "platform") {
+    makePlatform(obj);
+  }
 }
 
-function create(obj) {
-  // TODO 4: Create a game object based on its type and kind
-}
+
+  
 
 function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
+  var filteredObjects = [];
+
+  for (var i = 0; i < gameObjects.length; i++) {
+    if (gameObjects[i].type === type) {
+      filteredObjects.push(gameObjects[i]);
+    }
+  }
+
+  return filteredObjects;
 }
+
+
 
 function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
+  for (let i = 0; i < objectList.length; i++) {
+    let currentObject = objectList[i];
+    currentObject.x += currentObject.speed - levelSpeed;
+  }
 }
 
+  
+
+}
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
 }
