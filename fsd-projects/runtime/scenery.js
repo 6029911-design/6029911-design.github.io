@@ -19,15 +19,17 @@ const scenery = {
       { x: 400, width: 100, height: 300, speedX: -2 },
       { x: 650, width: 130, height: 240, speedX: -1.5 },
       { x: 950, width: 90, height: 340, speedX: -2.5 },
+      { x: 1100, width: 90, height: 250, speedX: -1.5 }
     ],
   },
   lamp: {
     imageUrl: "images/backgrounds/lamp.png",
     loopWidth: 1400,
     instances: [
-      { x: 700, width: 50, height: 150, speedX: 0 },
-      { x: 300, width: 45, height: 135, speedX: -1 },
-      { x: 1100, width: 55, height: 160, speedX: -1.5 },
+      { x: 700, width: 50, height: 150, speedX: -3 },
+      { x: 300, width: 45, height: 135, speedX: -4 },   
+      { x: 1100, width: 55, height: 160, speedX: -2.5 },
+      { x: 1050, width: 50, height: 50, speedX: -3 }
     ],
   },
 };

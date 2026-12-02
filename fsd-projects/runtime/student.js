@@ -63,17 +63,20 @@ function filterObjects(type) {
 
 
 
-function moveGameObjects(objectList) {
-  // TODO 6: Move all game objects of a single type based on speeds
-  for (let i = 0; i < objectList.length; i++) {
-    let currentObject = objectList[i];
-    currentObject.x += currentObject.speed - levelSpeed;
-  }
+ function moveGameObjects(gameObjects) {
+    // TODO 6: Move all game objects of a single type based on speeds
+    for (var i = 0; i < gameObjects.length; i++) {
+        var currentObject = gameObjects[i];
+        currentObject.x += currentObject.speed;
+        currentObject.x -= currentLevel.speed;
+    }
 }
+
+
 
   
 
-}
+
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
 }
